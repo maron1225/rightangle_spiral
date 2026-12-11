@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ドローン映像を画面の下半分に表示 -->
+    <TextureView
+        android:id="@+id/texture_view_video"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_space"
+        />
+
+    <!-- 上半分の空白（or 操作UIを置く場所） -->
+    <!-- Start_toStartOf="@id/top_space"
+         End_toEndOf="@id/top_space"
+         ➡親領域の中央に固定
+
+         Bottom_toTopOf="@id/button_start"
+         ➡Startボタンの上に配置
+
+         Top_toTopOf="@id/top_space"
+         ➡変な伸び防止　上方向固定
+     -->
+
+
+    <View
+        android:id="@+id/top_space"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/texture_view_video"
+        app:layout_constraintEnd_toEndOf="parent"
+
+        app:layout_constraintHeight_default="percent"
+        app:layout_constraintHeight_percent="0.5"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/button_start"
+        android:layout_width="123dp"
+        android:layout_height="57dp"
+        android:text="Start"
+        app:layout_constraintTop_toTopOf="@+id/top_space"
+        app:layout_constraintBottom_toTopOf="@+id/texture_view_video"
+        app:layout_constraintStart_toStartOf="@+id/top_space"
+        app:layout_constraintEnd_toStartOf="@+id/button_stop"
+        />
+
+    <Button
+        android:id="@+id/button_stop"
+        android:layout_width="123dp"
+        android:layout_height="57dp"
+        android:text="Stop"
+        app:layout_constraintTop_toTopOf="@+id/top_space"
+        app:layout_constraintBottom_toTopOf="@+id/texture_view_video"
+        app:layout_constraintStart_toEndOf="@+id/button_start"
+        app:layout_constraintEnd_toEndOf="@+id/top_space" />
+
+    <Button
+        android:id="@+id/buttonControllerControl"
+        android:layout_width="130dp"
+        android:layout_height="57dp"
+        android:text="Controller Control"
+        app:layout_constraintBottom_toTopOf="@id/button_start"
+        app:layout_constraintEnd_toEndOf="@id/top_space"
+        app:layout_constraintStart_toStartOf="@id/top_space"
+        app:layout_constraintTop_toTopOf="@id/top_space" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

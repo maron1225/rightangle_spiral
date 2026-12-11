@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <dimen name="offline_map_header_bar_title_size">16sp</dimen>
+    <dimen name="offline_map_manager_title_size">16sp</dimen>
+
+</resources>
